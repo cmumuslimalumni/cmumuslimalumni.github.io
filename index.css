@@ -113,6 +113,27 @@ a { color: inherit; }
 .button-gold:hover { color: white; }
 .text-link { font-size: .88rem; font-weight: 700; text-decoration: none; }
 
+.giving-day {
+  color: var(--paper);
+  background: var(--maroon-dark);
+  border-bottom: 3px solid var(--gold);
+}
+.giving-day-inner {
+  width: min(calc(100% - 40px), var(--content));
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3.5vw, 3rem) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.giving-day .eyebrow { color: #feb74f; margin-bottom: .65rem; }
+.giving-day-copy > p:not(.eyebrow) { max-width: 47ch; margin: .9rem 0 1.3rem; }
+.giving-day .button:hover { background: var(--paper); border-color: var(--paper); color: var(--maroon-dark); }
+.giving-day .button:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+.giving-day-graphics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.giving-day-graphics img { width: 100%; border: 1px solid rgba(255, 253, 249, .3); }
+
 .hero {
   position: relative;
   isolation: isolate;
@@ -361,6 +382,7 @@ footer {
 @media (max-width: 900px) {
   .site-header { grid-template-columns: 1fr auto; }
   .site-header nav { display: none; }
+  .giving-day-inner { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
   .hero { grid-template-columns: 1fr; }
   .hero-collage { min-height: 290px; }
   .mission-grid, .leadership, .newsletter-callout { grid-template-columns: 1fr; }
@@ -382,6 +404,8 @@ footer {
 @media (max-width: 620px) {
   .newsletter-banner { flex-wrap: wrap; gap: .25rem .55rem; padding-block: .65rem; text-align: center; }
   .site-header { width: min(calc(100% - 28px), var(--content)); min-height: 72px; }
+  .giving-day-inner { width: calc(100% - 28px); grid-template-columns: minmax(0, 1fr); }
+  .giving-day-graphics { width: min(100%, 440px); }
   .brand small { display: none; }
   .brand strong { max-width: 150px; }
   .site-header .button { display: none; }
