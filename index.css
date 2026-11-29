@@ -129,6 +129,8 @@ a { color: inherit; }
 }
 .giving-day .eyebrow { color: #feb74f; margin-bottom: .65rem; }
 .giving-day-copy > p:not(.eyebrow) { max-width: 47ch; margin: .9rem 0 1.3rem; }
+.giving-day-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.giving-day-deadline { margin: 0; font-size: .85rem; }
 .giving-day .button:hover { background: var(--paper); border-color: var(--paper); color: var(--maroon-dark); }
 .giving-day .button:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 .giving-day-graphics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }

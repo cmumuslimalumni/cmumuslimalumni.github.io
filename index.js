@@ -1,8 +1,8 @@
 /* Main site behavior */
 (async function () {
-  const givingDay = document.querySelector(".giving-day[data-ends-at]");
+  const givingDay = document.querySelector(".giving-day");
   if (givingDay) {
-    const endsAt = Date.parse(givingDay.dataset.endsAt);
+    const endsAt = Date.parse(givingDay.querySelector(".giving-day-deadline time")?.dateTime);
     let expiryTimer;
 
     const updateGivingDay = () => {
