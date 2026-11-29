@@ -1,5 +1,27 @@
 /* Main site behavior */
 (async function () {
+  const givingDay = document.querySelector(".giving-day[data-ends-at]");
+  if (givingDay) {
+    const endsAt = Date.parse(givingDay.dataset.endsAt);
+    let expiryTimer;
+
+    const updateGivingDay = () => {
+      clearTimeout(expiryTimer);
+      const timeRemaining = endsAt - Date.now();
+      const campaignOpen = timeRemaining > 0;
+      givingDay.hidden = !campaignOpen;
+
+      if (campaignOpen) {
+        // Long campaigns can exceed the browser's maximum timer delay.
+        expiryTimer = setTimeout(updateGivingDay, Math.min(timeRemaining, 2_147_483_647));
+      }
+    };
+
+    updateGivingDay();
+    document.addEventListener("visibilitychange", updateGivingDay);
+    window.addEventListener("pageshow", updateGivingDay);
+  }
+
   const content = window.SITE_CONTENT || {};
   const calendar = content.calendar || {};
   const agenda = document.querySelector("#agenda");
