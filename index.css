@@ -296,6 +296,7 @@ h3 { font-size: 1.55rem; }
 .newsletter-callout .section-kicker { color: #feb74f; }
 .newsletter-callout p { color: #f4dfe2; }
 .newsletter-callout .button { margin-top: .8rem; }
+.newsletter-archive { margin: .85rem 0 0; font-size: .88rem; text-underline-offset: .18em; }
 
 .leadership { display: grid; grid-template-columns: .3fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); }
 .board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
